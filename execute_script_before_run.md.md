@@ -1,6 +1,6 @@
 # 创建外部工具
 
-![image](https://github.com/user-attachments/assets/50c0f0d7-d4d0-4d0b-9c2c-e50a38f6eea8)
+![image](https://github.com/user-attachments/assets/67a5b847-7d30-4cdc-8511-bff2ee4d658f)
 
 # run configuration
 
