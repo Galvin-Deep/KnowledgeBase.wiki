@@ -26,3 +26,17 @@ Why?
 经研究发现，是这个文件的原始版本和另一个分支冲突了。
 
 比如有分支 branch_a 和 branch_b，如果它们的 xxx.properties 本身就不一致，那即使你使用上述命令忽略了修改，也是无法切换的。
+
+# 关于 --assume-unchanged
+实际上这个指令并不影响 checkout，它只对如下命令起作用
+
+- git status	不会显示该文件已修改
+- git diff	不会显示该文件有改动
+- git commit	如果你强行 git commit -a，该文件不会被包含，因为 Git 不认为它变了
+
+那么 checkout 时，到底发生了什么，导致失败呢？
+
+因为对文件应用了 `--assume-unchanged`，那么这个文件就不会 commit，对于未 commit 的文件，git 会从本地数据库取出其原始版本，与目标分支上的文件进行对比
+
+- 文件一致：允许切换，这样可以带着未 commit 的文件切换到新分支
+- 文件不一致：不允许切换，`--assume-unchanged` 指令不会在这种情况起任何作用
