@@ -32,7 +32,7 @@ Why?
 
 - git status	不会显示该文件已修改
 - git diff	不会显示该文件有改动
-- git commit	如果你强行 git commit -a，该文件不会被包含，因为 Git 不认为它变了
+- git commit	如果你强行 `git commit -a`，该文件不会被包含，因为 Git 不认为它变了
 
 那么 checkout 时，到底发生了什么，导致失败呢？
 
@@ -40,3 +40,7 @@ Why?
 
 - 文件一致：允许切换，这样可以带着未 commit 的文件切换到新分支
 - 文件不一致：不允许切换，`--assume-unchanged` 指令不会在这种情况起任何作用
+
+所以，要想切换分支，需要满足如下条件之一
+- 所有文件都 commit 了
+- 未 commit 的文件，其原始版本和目标分支一致
